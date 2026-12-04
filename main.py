@@ -16,6 +16,8 @@ NICHES = [
 ]
 
 GEMINI_KEY = os.environ["GEMINI_API_KEY"]
+# Tried in order; if Google retires one, the next is used
+MODELS = ["gemini-flash-latest", "gemini-3.5-flash-lite", "gemini-3.5-flash"]
 PIXABAY_KEY = os.environ["PIXABAY_API_KEY"]
 
 
@@ -38,20 +40,22 @@ Return ONLY JSON with keys:
 "script" (the narration text),
 "search_terms" (list of 6 short, concrete stock-footage search phrases, in story order, e.g. "galaxy stars", "ocean waves"),
 "hashtags" (list of 4 lowercase words without #)."""
-    url = ("https://generativelanguage.googleapis.com/v1beta/models/"
-           f"gemini-2.5-flash:generateContent?key={GEMINI_KEY}")
     body = {"contents": [{"parts": [{"text": prompt}]}],
-            "generationConfig": {"responseMimeType": "application/json", "temperature": 1.0}}
-    for _ in range(3):
-        try:
-            r = requests.post(url, json=body, timeout=60)
-            r.raise_for_status()
-            text = r.json()["candidates"][0]["content"]["parts"][0]["text"]
-            data = json.loads(re.sub(r"^```json|```$", "", text.strip()))
-            assert data["title"] and data["script"] and len(data["search_terms"]) >= 3
-            return data
-        except Exception as e:
-            print("Gemini retry:", e)
+            "generationConfig": {"responseMimeType": "application/json"}}
+    for model in MODELS:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={GEMINI_KEY}"
+        for _ in range(2):
+            try:
+                r = requests.post(url, json=body, timeout=90)
+                r.raise_for_status()
+                parts = r.json()["candidates"][0]["content"]["parts"]
+                text = "".join(p.get("text", "") for p in parts if not p.get("thought"))
+                data = json.loads(re.sub(r"^```json|```$", "", text.strip()))
+                assert data["title"] and data["script"] and len(data["search_terms"]) >= 3
+                print("Used model:", model)
+                return data
+            except Exception as e:
+                print(f"Gemini retry ({model}):", e)
     raise RuntimeError("Gemini failed")
 
 
