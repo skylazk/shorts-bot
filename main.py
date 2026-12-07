@@ -1,24 +1,37 @@
-"""Free YouTube Shorts bot, 'Unsolved' mystery series.
-Gemini (script + fact-check) + Edge-TTS (voice) + Pixabay (footage) + FFmpeg + YouTube API."""
-import json, os, pathlib, random, re, subprocess, tempfile, textwrap, requests
+"""Fun-facts Shorts bot v2: two cartoon characters act out a fact-checked dialogue.
+Gemini (script + fact-check) + Edge-TTS (voices) + Pixabay (footage) + animate.py (characters) + FFmpeg + YouTube API.
+PUBLISH_MODE=live  -> upload private and schedule it to go public at the next slot (scheduled runs use this)
+PUBLISH_MODE=test  -> upload PRIVATE with a [TEST] title, no schedule, history untouched (default if unset)"""
+import json, os, pathlib, random, re, subprocess, tempfile, time
+from datetime import datetime, timedelta, timezone
+
+import numpy as np
+import requests
+
+import animate
+import learn
 
 ROOT = pathlib.Path(__file__).parent
 HISTORY = ROOT / "history.json"
-VOICE = "en-US-AndrewNeural"
-FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
-SERIES = "Unsolved"
+DEFAULT_VOICE = "en-US-AndrewNeural"        # known-good fallback if a character voice fails
 
-# One niche = one clear channel identity. Sub-topics rotate so videos don't repeat.
-TOPICS = [
-    "ships and planes that vanished without a trace",
-    "mysterious radio signals, sounds and transmissions",
-    "ancient artifacts and structures nobody can fully explain",
-    "undeciphered manuscripts, codes and lost languages",
-    "lost treasures and legendary missing cities",
-    "unexplained natural phenomena and strange places on Earth",
-    "famous disappearances and escapes that were never solved",
-    "historic mysteries from ancient civilizations",
-]
+# Publish slots in UTC. 03:00 UTC = 11:00 AM Philippines, 11:00 UTC = 7:00 PM Philippines.
+SLOTS_UTC = [(3, 0), (11, 0)]
+
+CATEGORIES = {
+    "SPACE": "space and the universe",
+    "ANIMALS": "animals with surprising abilities or behavior",
+    "HUMAN BODY": "the human body and brain",
+    "TECH": "technology, the internet and video games, and how they really work",
+    "PSYCHOLOGY": "why people think and act the way they do (well-established psychology only)",
+    "SCIENCE": "real science that sounds fake",
+    "HISTORY": "strange but true moments from history",
+    "GEOGRAPHY": "extreme and surprising places on Earth",
+    "MYSTERIES": "real, well-documented unsolved mysteries (non-graphic)",
+    "MYTH BUSTED": "everyday things most people get wrong",
+}
+FORMATS = ["Did you know?", "What would happen if...", "The science behind...", "The strange truth about...",
+           "Myth vs reality", "Three things you didn't know about...", "Rapid-fire Q&A"]
 
 GEMINI_KEY = os.environ["GEMINI_API_KEY"]
 # Tried in order; if Google retires one, the next is used
@@ -27,23 +40,43 @@ PIXABAY_KEY = os.environ["PIXABAY_API_KEY"]
 
 
 def run(cmd):
-    subprocess.run(cmd, check=True, capture_output=True)
+    r = subprocess.run(cmd, capture_output=True)
+    if r.returncode != 0:
+        raise RuntimeError(f"{cmd[0]} failed: " + r.stderr[-400:].decode("utf-8", "ignore"))
+    return r
 
 
+def probe_duration(path):
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
+                         capture_output=True, text=True)
+    return float(out.stdout.strip())
+
+
+# ---------------------------------------------------------------- history
 def load_history():
     raw = json.loads(HISTORY.read_text())
-    if isinstance(raw, list):  # old format
-        return {"count": len(raw), "titles": raw}
+    if isinstance(raw, list):
+        raw = {"count": len(raw), "titles": raw}
+    raw.setdefault("count", 0)
+    raw.setdefault("titles", [])
+    raw.setdefault("videos", [])
     return raw
 
 
+def save_history(h):
+    h["titles"] = h["titles"][-300:]
+    h["videos"] = h["videos"][-300:]
+    HISTORY.write_text(json.dumps(h, indent=1))
+
+
+# ---------------------------------------------------------------- Gemini
 def call_gemini(prompt, required):
     """Call Gemini (trying each model in MODELS) and return parsed JSON containing all `required` keys."""
     body = {"contents": [{"parts": [{"text": prompt}]}],
             "generationConfig": {"responseMimeType": "application/json"}}
     for model in MODELS:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={GEMINI_KEY}"
-        for _ in range(2):
+        for attempt in range(2):
             try:
                 r = requests.post(url, json=body, timeout=90)
                 r.raise_for_status()
@@ -54,48 +87,71 @@ def call_gemini(prompt, required):
                 print("Used model:", model)
                 return data
             except Exception as e:
-                print(f"Gemini retry ({model}):", e)
+                print(f"Gemini retry ({model}):", str(e)[:200])
+                time.sleep(2 * (attempt + 1))
     raise RuntimeError("Gemini failed")
 
 
-def generate_content(topic, past_titles):
-    prompt = f"""You write scripts for a YouTube Shorts series called "{SERIES}": real, well-documented mysteries
-and unexplained historical events, told for a general audience. Today's sub-topic: {topic}.
-Write ONE new script of 60-80 words (about 25-32 seconds spoken).
-STYLE: sentence 1 is a gripping hook that raises a question. Short punchy sentences. Build tension, then end
-with an unanswered question whose wording flows naturally back into sentence 1, so the video feels like a loop.
-No emojis, no stage directions, no "like and subscribe".
+def validate_draft(data):
+    lines = data["lines"]
+    assert isinstance(lines, list) and 5 <= len(lines) <= 10, "line count"
+    for ln in lines:
+        assert ln.get("who") in ("A", "B") and str(ln.get("text", "")).strip(), "bad line"
+    assert {"A", "B"} <= {ln["who"] for ln in lines}, "needs both characters"
+    words = sum(len(ln["text"].split()) for ln in lines)
+    assert 50 <= words <= 85, f"word count {words}"
+    assert len(data["search_terms"]) >= 4, "search terms"
+
+
+def generate_content(category, fmt, names, past_titles, insight):
+    a, b = animate.CAST[names[0]], animate.CAST[names[1]]
+    prompt = f"""You write dialogue scripts for a YouTube Shorts channel of fun, accurate facts, performed by two cartoon characters.
+AUDIENCE: viewers aged 13-35 from around the world (English). TONE: quick, casual, funny and genuinely curious, like two
+friends who just learned something wild. Not childish, not formal, no "hello viewers", no slang that dates quickly.
+CATEGORY: {CATEGORIES[category]}. FORMAT: {fmt}
+CHARACTERS: A = {names[0]} ({a['persona']}). B = {names[1]} ({b['persona']}). Each character's lines must fit their personality.
+Write ONE new script as 6-9 short lines of dialogue, 55-75 words in total (about 25 seconds spoken).
+STRUCTURE: line 1 is a hook (a surprising claim or a question) that works within 3 seconds; then the fact reveal; then a
+simple explanation with one vivid comparison; end with the most memorable detail and a light, natural invitation to follow for more.
+{insight}
 ACCURACY AND SAFETY RULES (very important):
-- Only real, widely documented cases found in encyclopedias or major history/science sources.
-- Present theories as theories: "investigators believe", "one theory suggests". Never claim anything supernatural happened.
-- Avoid exact numbers and dates unless you are certain; otherwise use "about" or "roughly".
-- Non-graphic only. No murders, serial killers, gore, or tragedies involving private victims. No conspiracy theories.
+- Only use well-established facts found in encyclopedias or major science/history sources.
+- Avoid exact numbers and dates unless you are certain; otherwise say "about" or "roughly".
+- Present theories as theories. Never present speculation as fact. No conspiracy theories.
+- Nothing graphic, sexual, political or medical advice. No jokes about groups of people.
 Do NOT reuse these topics: {past_titles[-40:]}
 Return ONLY JSON with keys:
 "title" (max 60 chars, curiosity-driven but truthful),
-"hook" (3-7 words of on-screen text for the first 2 seconds, plain text),
-"script" (the narration),
-"search_terms" (list of 8 GENERIC visual stock-footage phrases in story order, 1-3 words each, things that exist
-in any stock library, e.g. "foggy ocean", "old ship", "dark forest", "night sky", "ancient ruins", "desert wind".
-Never use names of people, places, brands or very specific objects),
+"hook" (3-7 words of on-screen text for the first 2 seconds, no emojis),
+"lines" (list of {{"who": "A" or "B", "text": "..."}}),
+"search_terms" (list of 9 GENERIC stock-footage phrases in story order, 1-3 words each, e.g. "ocean waves",
+"night sky", "city traffic", "brain scan". Never names of people, places, brands or very specific objects),
 "hashtags" (list of 4 lowercase words without #)."""
-    return call_gemini(prompt, ["title", "hook", "script", "search_terms"])
+    data = call_gemini(prompt, ["title", "hook", "lines", "search_terms"])
+    validate_draft(data)
+    return data
 
 
 def fact_check(data):
-    """Second pass: verify and correct the script. Returns corrected data, or None if it can't be trusted."""
-    prompt = f"""You are a strict fact-checker for a short educational video about a real mystery.
+    """Second pass: verify and correct the dialogue. Returns corrected data, or None if it can't be trusted."""
+    script = "\n".join(f"{ln['who']}: {ln['text']}" for ln in data["lines"])
+    prompt = f"""You are a strict fact-checker for a short educational video performed as a dialogue.
 Title: {data['title']}
-Script: {data['script']}
-Check every factual claim against well-established knowledge. Fix anything wrong. If you are not fully sure of a
-precise number or date, soften it with "about" or "roughly", or remove it. Delete any claim you cannot verify and
-any speculation stated as fact. Make sure theories are labeled as theories and nothing is graphic.
-Keep the same hook (first sentence), the looping final question, the tone and 55-80 word length. Do not add new claims.
+Dialogue:
+{script}
+Check every factual claim against well-established knowledge. Fix anything wrong. If you are not fully sure of a precise
+number or date, soften it with "about" or "roughly", or remove it. Delete any claim you cannot verify and any speculation
+stated as fact. Keep the same speakers, the same number of lines, the hook in line 1, the jokes and the tone.
+Do not add new claims.
 Return ONLY JSON with keys:
-"verdict" ("pass" if the corrected script is accurate, "fail" if the core premise is false or cannot be fixed),
-"title" (corrected title, max 60 chars), "script" (corrected script), "issues" (list of short strings: what you changed)."""
+"verdict" ("pass" if the corrected dialogue is accurate, "fail" if the core premise is false or cannot be fixed),
+"title" (corrected title, max 60 chars),
+"lines" (list of {{"who": "A" or "B", "text": "..."}} in the same order),
+"issues" (list of short strings: what you changed)."""
     try:
-        res = call_gemini(prompt, ["verdict", "title", "script"])
+        res = call_gemini(prompt, ["verdict", "title", "lines"])
+        assert len(res["lines"]) == len(data["lines"]), "line count changed"
+        assert all(n["who"] == o["who"] for n, o in zip(res["lines"], data["lines"])), "speakers changed"
     except Exception as e:
         print("Fact-check unavailable:", e)
         return None
@@ -103,20 +159,76 @@ Return ONLY JSON with keys:
     if str(res["verdict"]).lower() != "pass":
         return None
     out = dict(data)
-    out["title"], out["script"] = res["title"], res["script"]
+    out["title"], out["lines"] = res["title"], res["lines"]
+    validate_draft(out)
     return out
 
 
-def make_voice(script, d):
-    (d / "script.txt").write_text(script)
-    run(["edge-tts", "--voice", VOICE, "--rate=+8%", "--file", str(d / "script.txt"),
-         "--write-media", str(d / "voice.mp3"), "--write-subtitles", str(d / "subs.vtt")])
-    run(["ffmpeg", "-y", "-i", str(d / "subs.vtt"), str(d / "subs.srt")])
-    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
-                          "-of", "csv=p=0", str(d / "voice.mp3")], capture_output=True, text=True)
-    return float(out.stdout.strip())
+# ---------------------------------------------------------------- audio
+def tts_line(text, voice, rate, out, d):
+    src = d / (out.stem + ".txt")
+    src.write_text(text)
+    last = None
+    for v in (voice, voice, DEFAULT_VOICE):
+        try:
+            run(["edge-tts", "--voice", v, f"--rate={rate}", "--file", str(src), "--write-media", str(out)])
+            return
+        except Exception as e:
+            last = e
+            print(f"TTS retry ({v}):", str(e)[:200])
+            time.sleep(2)
+    raise RuntimeError(f"TTS failed: {last}")
 
 
+def build_audio(lines, names, d, gap=0.15):
+    """One TTS clip per line (each character has their own voice), joined with short gaps and loudness-normalized."""
+    files, durs = [], []
+    for i, ln in enumerate(lines):
+        spec = animate.CAST[names[0 if ln["who"] == "A" else 1]]
+        f = d / f"line{i}.mp3"
+        tts_line(ln["text"], spec["voice"], spec["rate"], f, d)
+        files.append(f)
+        durs.append(probe_duration(f))
+    n = len(files)
+    inputs = [x for f in files for x in ("-i", str(f))]
+    fc = "".join(f"[{i}:a]apad=pad_dur={gap}[a{i}];" for i in range(n))
+    fc += "".join(f"[a{i}]" for i in range(n)) + f"concat=n={n}:v=0:a=1,loudnorm=I=-16:TP=-1.5:LRA=11[out]"
+    voice = d / "voice.wav"
+    run(["ffmpeg", "-y", *inputs, "-filter_complex", fc, "-map", "[out]", "-ar", "44100", "-ac", "1", str(voice)])
+    total = probe_duration(voice)
+    scale = total / (sum(durs) + gap * n)
+    timeline, t = [], 0.0
+    for ln, dur in zip(lines, durs):
+        timeline.append({"slot": 0 if ln["who"] == "A" else 1, "start": t * scale, "end": (t + dur) * scale})
+        t += dur + gap
+    return voice, total, timeline
+
+
+def make_chunks(timeline, lines, max_words=6):
+    """Short caption chunks timed across each spoken line."""
+    chunks = []
+    for tl, ln in zip(timeline, lines):
+        groups, cur = [], []
+        for w in ln["text"].split():
+            cur.append(w)
+            if len(cur) >= max_words or (len(cur) >= 3 and w[-1] in ".,?!;:"):
+                groups.append(cur)
+                cur = []
+        if cur:
+            if groups and len(cur) < 2:
+                groups[-1] += cur
+            else:
+                groups.append(cur)
+        wts = [len(" ".join(g)) + 3 for g in groups]
+        t, span = tl["start"], tl["end"] - tl["start"]
+        for g, wt in zip(groups, wts):
+            dur = span * wt / sum(wts)
+            chunks.append({"slot": tl["slot"], "start": t, "end": t + dur, "text": " ".join(g)})
+            t += dur
+    return chunks
+
+
+# ---------------------------------------------------------------- footage
 def fetch_clip(term, path):
     r = requests.get("https://pixabay.com/api/videos/",
                      params={"key": PIXABAY_KEY, "q": term, "per_page": 20, "safesearch": "true"}, timeout=30)
@@ -132,15 +244,7 @@ def fetch_clip(term, path):
     return False
 
 
-def overlay(d, name, text, size, y, enable):
-    """drawtext filter with wrapped text read from a file (avoids escaping problems)."""
-    (d / name).write_text(textwrap.fill(text, 18))
-    return (f"drawtext=fontfile={FONT}:textfile={d / name}:expansion=none:fontsize={size}:"
-            f"fontcolor=white:borderw=6:bordercolor=black:line_spacing=12:"
-            f"x=(w-text_w)/2:y={y}:enable='{enable}'")
-
-
-def build_video(terms, duration, hook, end_text, d):
+def build_background(terms, duration, d):
     clips = []
     for t in terms:
         p = d / f"raw{len(clips)}.mp4"
@@ -148,77 +252,153 @@ def build_video(terms, duration, hook, end_text, d):
             if fetch_clip(t, p):
                 clips.append(p)
         except Exception as e:
-            print("Clip skipped:", t, e)
+            print("Clip skipped:", t, str(e)[:120])
     if not clips:
         raise RuntimeError("No footage found")
     seg = duration / len(clips)
     parts = []
     for i, c in enumerate(clips):
         out = d / f"seg{i}.mp4"
-        run(["ffmpeg", "-y", "-stream_loop", "-1", "-i", str(c), "-t", f"{seg:.2f}", "-an",
-             "-vf", "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,setsar=1",
+        run(["ffmpeg", "-y", "-stream_loop", "-1", "-i", str(c), "-t", f"{seg:.3f}", "-an",
+             "-vf", "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,setsar=1,eq=saturation=1.2",
              "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-pix_fmt", "yuv420p", str(out)])
         parts.append(out)
     (d / "list.txt").write_text("".join(f"file '{p}'\n" for p in parts))
-    run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(d / "list.txt"), "-c", "copy", str(d / "silent.mp4")])
-    style = "FontSize=17,Bold=1,Outline=2,Shadow=1,Alignment=2,MarginV=70,PrimaryColour=&H00FFFFFF"
-    vf = ",".join([
-        f"subtitles={d / 'subs.srt'}:force_style='{style}'",
-        overlay(d, "hook.txt", hook.upper(), 64, "h*0.14", "lt(t,2.5)"),
-        overlay(d, "end.txt", end_text, 56, "h*0.14", f"gte(t,{max(duration - 2.5, 1):.2f})"),
-    ])
-    final = d / "final.mp4"
-    run(["ffmpeg", "-y", "-i", str(d / "silent.mp4"), "-i", str(d / "voice.mp3"), "-vf", vf,
-         "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-c:a", "aac", "-shortest", str(final)])
-    return final
+    bg = d / "bg.mp4"
+    run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(d / "list.txt"), "-c", "copy", str(bg)])
+    return bg
 
 
-def upload(video, data, number):
+# ---------------------------------------------------------------- quality control
+def qc_check(path):
+    """Hard checks; any problem blocks the upload."""
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type,width,height",
+                          "-show_entries", "format=duration", "-of", "json", str(path)], capture_output=True, text=True).stdout
+    info = json.loads(out)
+    vid = [s for s in info["streams"] if s["codec_type"] == "video"]
+    aud = [s for s in info["streams"] if s["codec_type"] == "audio"]
+    dur = float(info["format"]["duration"])
+    problems = []
+    if not vid or (vid[0]["width"], vid[0]["height"]) != (1080, 1920):
+        problems.append("resolution is not 1080x1920")
+    if not aud:
+        problems.append("no audio track")
+    if not 15 <= dur <= 59.5:
+        problems.append(f"duration {dur:.1f}s outside 15-59.5s")
+    vd = subprocess.run(["ffmpeg", "-i", str(path), "-af", "volumedetect", "-vn", "-f", "null", "-"],
+                        capture_output=True, text=True).stderr
+    m = re.search(r"mean_volume: (-?[\d.]+) dB", vd)
+    if not m or float(m.group(1)) < -40:
+        problems.append("audio too quiet")
+    return problems, dur
+
+
+# ---------------------------------------------------------------- publishing
+def next_publish_time(min_lead_minutes=15):
+    """Next slot at least `min_lead_minutes` away, so GitHub's start delays don't matter."""
+    now = datetime.now(timezone.utc)
+    options = []
+    for day in (0, 1):
+        for h, m in SLOTS_UTC:
+            t = (now + timedelta(days=day)).replace(hour=h, minute=m, second=0, microsecond=0)
+            if t - now >= timedelta(minutes=min_lead_minutes):
+                options.append(t)
+    return min(options)
+
+
+def upload(video, data, live, publish_at, category):
     from google.oauth2.credentials import Credentials
     from googleapiclient.discovery import build
+    from googleapiclient.errors import HttpError
     from googleapiclient.http import MediaFileUpload
     creds = Credentials(None, refresh_token=os.environ["YT_REFRESH_TOKEN"],
                         client_id=os.environ["YT_CLIENT_ID"], client_secret=os.environ["YT_CLIENT_SECRET"],
                         token_uri="https://oauth2.googleapis.com/token",
                         scopes=["https://www.googleapis.com/auth/youtube.upload"])
     yt = build("youtube", "v3", credentials=creds)
-    tags = [h.strip("#") for h in data["hashtags"]] + ["shorts", "mystery", "unsolved", "history"]
+    tags = [h.strip("#") for h in data["hashtags"]] + ["shorts", "facts", "didyouknow"]
     hashtags = " ".join("#" + t for t in tags[:4]) + " #Shorts"
-    desc = (f"{data['script'].split('.')[0].strip()}.\n\n"
-            f"Follow for the next case: {SERIES} #{number + 1}\n\n{hashtags}")
-    suffix = f" | {SERIES} #{number} #Shorts"
-    title = data["title"][: 100 - len(suffix)] + suffix
-    body = {"snippet": {"title": title, "description": desc, "tags": tags, "categoryId": "27"},
-            "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False}}
+    desc = (f"{data['lines'][0]['text']}\n\nFollow for more fun facts!\n\n"
+            f"Script written with AI assistance. Voices and characters are synthetic.\n\n{hashtags}")
+    title = data["title"][:88] + " #Shorts"
+    status = {"privacyStatus": "private", "selfDeclaredMadeForKids": False}
+    if live:
+        status["publishAt"] = publish_at.strftime("%Y-%m-%dT%H:%M:%SZ")
+        print("Scheduled to go public at (UTC):", publish_at.isoformat())
+    else:
+        title = "[TEST] " + title
+        print("TEST MODE: uploading as PRIVATE, no schedule.")
+    body = {"snippet": {"title": title, "description": desc, "tags": tags, "categoryId": "27"}, "status": status}
     req = yt.videos().insert(part="snippet,status", body=body,
                              media_body=MediaFileUpload(str(video), chunksize=-1, resumable=True))
-    resp = None
+    resp, attempt = None, 0
     while resp is None:
-        _, resp = req.next_chunk()
+        try:
+            _, resp = req.next_chunk()
+        except HttpError as e:
+            if e.resp.status in (500, 502, 503, 504) and attempt < 4:
+                time.sleep(5 * 2 ** attempt)
+                attempt += 1
+                continue
+            raise
     print("Uploaded:", "https://youtube.com/shorts/" + resp["id"])
+    return resp["id"]
 
 
+# ---------------------------------------------------------------- main
 def main():
+    live = os.environ.get("PUBLISH_MODE", "test").strip().lower() == "live"
+    print("PUBLISH_MODE:", "LIVE" if live else "TEST (private)")
     history = load_history()
-    number = history["count"] + 1
+    learn.refresh_stats(history)
+    print(learn.report(history))
+    recent = history["videos"][-2:]
+    category = learn.pick(history, "category", list(CATEGORIES), avoid=[v.get("category") for v in recent])
+    fmt = learn.pick(history, "format", FORMATS, avoid=[v.get("format") for v in recent[-1:]])
+    names = random.sample(list(animate.CAST), 2)
+    print(f"Category: {category} | Format: {fmt} | Cast: {names}")
+    insight = learn.insights(history)
+
     data = None
     for attempt in range(3):
-        draft = generate_content(random.choice(TOPICS), history["titles"])
+        try:
+            draft = generate_content(category, fmt, names, history["titles"], insight)
+        except Exception as e:
+            print(f"Draft {attempt + 1} invalid:", str(e)[:200])
+            continue
         print(f"Draft {attempt + 1}:", draft["title"])
         data = fact_check(draft)
         if data:
             break
     if not data:
-        raise RuntimeError("No script passed the fact-check; skipping this post")
-    print("Topic:", data["title"])
+        raise RuntimeError("No script passed validation and the fact-check; skipping this post")
+
     with tempfile.TemporaryDirectory() as tmp:
         d = pathlib.Path(tmp)
-        dur = make_voice(data["script"], d)
-        video = build_video(data["search_terms"], dur, data["hook"], f"Follow for {SERIES} #{number + 1}", d)
-        upload(video, data, number)
-    history["count"] = number
-    history["titles"] = (history["titles"] + [data["title"]])[-200:]
-    HISTORY.write_text(json.dumps(history, indent=1))
+        voice, duration, timeline = build_audio(data["lines"], names, d)
+        raw = run(["ffmpeg", "-v", "error", "-i", str(voice), "-f", "s16le", "-ac", "1", "-ar", "16000", "-"]).stdout
+        pcm = np.frombuffer(raw, dtype=np.int16)
+        bg = build_background(data["search_terms"], duration, d)
+        chunks = make_chunks(timeline, data["lines"])
+        final = d / "final.mp4"
+        animate.render(bg, voice, pcm, 16000, duration, timeline, chunks, names, data["hook"], category,
+                       "Follow for more fun facts", final, d / "render.log")
+        problems, dur = qc_check(final)
+        if problems:
+            raise RuntimeError("Quality control failed, not uploading: " + "; ".join(problems))
+        print(f"QC passed ({dur:.1f}s, 1080x1920).")
+        publish_at = next_publish_time() if live else None
+        vid = upload(final, data, live, publish_at, category)
+
+    if live:
+        history["count"] += 1
+        history["titles"].append(data["title"])
+        history["videos"].append({"id": vid, "published": publish_at.isoformat(), "category": category,
+                                  "format": fmt, "cast": names, "title": data["title"], "hook": data["hook"],
+                                  "duration": round(dur, 1)})
+        save_history(history)
+    else:
+        print("Test mode: history not changed.")
 
 
 if __name__ == "__main__":
