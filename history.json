@@ -1,5 +1,5 @@
 {
- "count": 8,
+ "count": 9,
  "titles": [
   "What lives beneath Antarctica\u2019s ice?",
   "The Medieval Book No One Can Read",
@@ -8,6 +8,23 @@
   "The Ancient Roman Artifact Nobody Understands",
   "The Mystery of the Missing Amber Room",
   "The Cipher That Defied Decades",
-  "The Mystery of D.B. Cooper"
+  "The Mystery of D.B. Cooper",
+  "Pineapples grow like bushes, not trees!"
+ ],
+ "videos": [
+  {
+   "id": "xZtexo7uXvg",
+   "published": "2026-12-07T11:00:00+00:00",
+   "category": "FOOD",
+   "format": "Fact or myth?",
+   "cast": [
+    "Maya",
+    "Kai"
+   ],
+   "title": "Pineapples grow like bushes, not trees!",
+   "hook": "Pineapples don't grow on trees",
+   "fact": "Pineapples do not grow on trees like apples or oranges, but instead sprout right out of the ground from a leafy bush.",
+   "duration": 28.5
+  }
  ]
 }
