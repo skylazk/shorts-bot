@@ -1,31 +1,47 @@
 name: Post YouTube Short
 on:
   schedule:
-    - cron: "0 12 * * *"
-    - cron: "0 23 * * *"
+    - cron: "23 23 * * *"   # about 3.5 h before the 11:00 AM Philippines slot (03:00 UTC)
+    - cron: "23 7 * * *"    # about 3.5 h before the 7:00 PM Philippines slot (11:00 UTC)
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "test = PRIVATE upload only, nothing scheduled, history untouched. live = scheduled to go public"
+        type: choice
+        options: [test, live]
+        default: test
 permissions:
   contents: write
+concurrency:
+  group: shorts-bot
+  cancel-in-progress: false
 jobs:
   post:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install FFmpeg
+      - name: Install FFmpeg and fonts
         run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
       - run: pip install -r requirements.txt
-      - run: python main.py
+      - name: Make and upload the Short
+        run: python main.py
         env:
+          PUBLISH_MODE: ${{ github.event_name == 'schedule' && 'live' || inputs.mode }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-      - name: Save topic history
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+      - name: Save history
+        if: success()
         run: |
           git config user.name "bot"; git config user.email "bot@users.noreply.github.com"
-          git add history.json; git commit -m "update history" || true; git push
+          git add history.json
+          git commit -m "update history" || true
+          git pull --rebase || true
+          git push
