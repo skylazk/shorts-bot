@@ -1,5 +1,5 @@
 {
- "count": 10,
+ "count": 11,
  "titles": [
   "What lives beneath Antarctica\u2019s ice?",
   "The Medieval Book No One Can Read",
@@ -10,7 +10,8 @@
   "The Cipher That Defied Decades",
   "The Mystery of D.B. Cooper",
   "Pineapples grow like bushes, not trees!",
-  "The First Webcam Was Invented for Coffee"
+  "The First Webcam Was Invented for Coffee",
+  "Cows Have Best Friends and Get Stressed Apart"
  ],
  "videos": [
   {
@@ -40,6 +41,20 @@
    "hook": "The first webcam watched coffee",
    "fact": "The world's first webcam was set up at Cambridge University simply so researchers could check if the coffee pot was empty without getting up.",
    "duration": 38.5
+  },
+  {
+   "id": "1baGyZ4wpK0",
+   "published": "2026-12-08T11:00:00+00:00",
+   "category": "ANIMALS",
+   "format": "Fact or myth?",
+   "cast": [
+    "Dev",
+    "Rin"
+   ],
+   "title": "Cows Have Best Friends and Get Stressed Apart",
+   "hook": "Cows have best friends",
+   "fact": "Cows form close friendships and experience severe stress when separated from their best friends.",
+   "duration": 29.7
   }
  ]
 }
