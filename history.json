@@ -1,5 +1,5 @@
 {
- "count": 9,
+ "count": 10,
  "titles": [
   "What lives beneath Antarctica\u2019s ice?",
   "The Medieval Book No One Can Read",
@@ -9,7 +9,8 @@
   "The Mystery of the Missing Amber Room",
   "The Cipher That Defied Decades",
   "The Mystery of D.B. Cooper",
-  "Pineapples grow like bushes, not trees!"
+  "Pineapples grow like bushes, not trees!",
+  "The First Webcam Was Invented for Coffee"
  ],
  "videos": [
   {
@@ -25,6 +26,20 @@
    "hook": "Pineapples don't grow on trees",
    "fact": "Pineapples do not grow on trees like apples or oranges, but instead sprout right out of the ground from a leafy bush.",
    "duration": 28.5
+  },
+  {
+   "id": "D_TAYhctZ-c",
+   "published": "2026-12-08T03:00:00+00:00",
+   "category": "TECH & GAMES",
+   "format": "One mind-blowing fact",
+   "cast": [
+    "Kai",
+    "Rin"
+   ],
+   "title": "The First Webcam Was Invented for Coffee",
+   "hook": "The first webcam watched coffee",
+   "fact": "The world's first webcam was set up at Cambridge University simply so researchers could check if the coffee pot was empty without getting up.",
+   "duration": 38.5
   }
  ]
 }
