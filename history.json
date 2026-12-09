@@ -1,5 +1,5 @@
 {
- "count": 11,
+ "count": 12,
  "titles": [
   "What lives beneath Antarctica\u2019s ice?",
   "The Medieval Book No One Can Read",
@@ -11,7 +11,8 @@
   "The Mystery of D.B. Cooper",
   "Pineapples grow like bushes, not trees!",
   "The First Webcam Was Invented for Coffee",
-  "Cows Have Best Friends and Get Stressed Apart"
+  "Cows Have Best Friends and Get Stressed Apart",
+  "Three Insane Facts About Clouds"
  ],
  "videos": [
   {
@@ -55,6 +56,20 @@
    "hook": "Cows have best friends",
    "fact": "Cows form close friendships and experience severe stress when separated from their best friends.",
    "duration": 29.7
+  },
+  {
+   "id": "vjXqNtO51oY",
+   "published": "2026-12-09T03:00:00+00:00",
+   "category": "EARTH",
+   "format": "Three mind-blowing facts about one thing",
+   "cast": [
+    "Maya",
+    "Dev"
+   ],
+   "title": "Three Insane Facts About Clouds",
+   "hook": "Clouds weigh over a million pounds",
+   "fact": "A typical cumulus cloud weighs over a million pounds, travels at highway speeds, and floats only because the air beneath it is heavier.",
+   "duration": 32.9
   }
  ]
 }
