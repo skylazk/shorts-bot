@@ -1,5 +1,5 @@
 {
- "count": 12,
+ "count": 13,
  "titles": [
   "What lives beneath Antarctica\u2019s ice?",
   "The Medieval Book No One Can Read",
@@ -12,7 +12,8 @@
   "Pineapples grow like bushes, not trees!",
   "The First Webcam Was Invented for Coffee",
   "Cows Have Best Friends and Get Stressed Apart",
-  "Three Insane Facts About Clouds"
+  "Three Insane Facts About Clouds",
+  "Why Your Fingers Prune in Water"
  ],
  "videos": [
   {
@@ -70,6 +71,20 @@
    "hook": "Clouds weigh over a million pounds",
    "fact": "A typical cumulus cloud weighs over a million pounds, travels at highway speeds, and floats only because the air beneath it is heavier.",
    "duration": 32.9
+  },
+  {
+   "id": "6wMEOspJ4Mc",
+   "published": "2026-12-09T11:00:00+00:00",
+   "category": "BODY",
+   "format": "The shocking reason behind an everyday thing",
+   "cast": [
+    "Rin",
+    "Kai"
+   ],
+   "title": "Why Your Fingers Prune in Water",
+   "hook": "Why your fingers actually wrinkle",
+   "fact": "Fingers wrinkle in water because the nervous system actively constricts blood vessels to create drainage treads for underwater grip.",
+   "duration": 34.3
   }
  ]
 }
