@@ -1,5 +1,5 @@
 {
- "count": 15,
+ "count": 16,
  "titles": [
   "What lives beneath Antarctica\u2019s ice?",
   "The Medieval Book No One Can Read",
@@ -15,7 +15,8 @@
   "Three Insane Facts About Clouds",
   "Why Your Fingers Prune in Water",
   "Do Frogs Really Swallow With Their Eyes?",
-  "Everything you know about carrots is a lie"
+  "Everything you know about carrots is a lie",
+  "Why pasta shapes actually taste different"
  ],
  "videos": [
   {
@@ -35,7 +36,7 @@
     "views": 172,
     "likes": 1,
     "comments": 0,
-    "at": "2026-12-10T12:04:42.648942+00:00"
+    "at": "2026-12-10T13:00:52.521390+00:00"
    }
   },
   {
@@ -55,7 +56,7 @@
     "views": 19,
     "likes": 0,
     "comments": 0,
-    "at": "2026-12-10T12:04:42.648962+00:00"
+    "at": "2026-12-10T13:00:52.521409+00:00"
    }
   },
   {
@@ -72,10 +73,10 @@
    "fact": "Cows form close friendships and experience severe stress when separated from their best friends.",
    "duration": 29.7,
    "stats": {
-    "views": 344,
+    "views": 343,
     "likes": 4,
     "comments": 0,
-    "at": "2026-12-10T12:04:42.648965+00:00"
+    "at": "2026-12-10T13:00:52.521413+00:00"
    }
   },
   {
@@ -133,6 +134,20 @@
    "hook": "Carrots used to be purple",
    "fact": "Carrots were originally purple or yellow, and orange carrots only became popular in the 17th century due to Dutch growers.",
    "duration": 37.5
+  },
+  {
+   "id": "OixutLWgHPE",
+   "published": "2026-12-11T03:00:00+00:00",
+   "category": "EVERYDAY",
+   "format": "One mind-blowing fact",
+   "cast": [
+    "Maya",
+    "Kai"
+   ],
+   "title": "Why pasta shapes actually taste different",
+   "hook": "Pasta shapes change the taste",
+   "fact": "Different pasta shapes taste different because their thickness and texture change how sauce clings and how they interact with your tongue.",
+   "duration": 30.8
   }
  ]
 }
