@@ -10,13 +10,13 @@ import requests
 
 import animate
 import learn
+from slots import SLOTS_UTC, next_publish_time  # noqa: F401
 
 ROOT = pathlib.Path(__file__).parent
 HISTORY = ROOT / "history.json"
 DEFAULT_VOICE = "en-US-AndrewNeural"        # known-good fallback if a character voice fails
 
-# Publish slots in UTC. 03:00 UTC = 11:00 AM Philippines, 11:00 UTC = 7:00 PM Philippines.
-SLOTS_UTC = [(3, 0), (11, 0)]
+# Publish slots (03:00 / 11:00 UTC = 11:00 AM / 7:00 PM Philippines) live in slots.py
 
 OUTRO = "Subscribe for more mind-blowing fun facts!"
 MAX_SECONDS = 40.0          # videos may run up to 40 seconds
@@ -352,18 +352,6 @@ def qc_check(path):
 
 
 # ---------------------------------------------------------------- publishing
-def next_publish_time(min_lead_minutes=15):
-    """Next slot at least `min_lead_minutes` away, so GitHub's start delays don't matter."""
-    now = datetime.now(timezone.utc)
-    options = []
-    for day in (0, 1):
-        for h, m in SLOTS_UTC:
-            t = (now + timedelta(days=day)).replace(hour=h, minute=m, second=0, microsecond=0)
-            if t - now >= timedelta(minutes=min_lead_minutes):
-                options.append(t)
-    return min(options)
-
-
 def upload(video, data, live, publish_at, category):
     from google.oauth2.credentials import Credentials
     from googleapiclient.discovery import build
