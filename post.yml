@@ -1,0 +1,65 @@
+name: Post YouTube Short
+on:
+  schedule:
+    # GitHub schedules are best-effort (late or dropped runs happen), so there are several triggers before each slot.
+    # slots.py makes sure only the first one that really starts creates the video; the others stop in seconds.
+    # Slot 03:00 UTC = 11:00 AM Philippines
+    - cron: "37 20 * * *"
+    - cron: "23 23 * * *"
+    - cron: "41 0 * * *"
+    - cron: "53 1 * * *"
+    # Slot 11:00 UTC = 7:00 PM Philippines
+    - cron: "37 4 * * *"
+    - cron: "23 7 * * *"
+    - cron: "41 8 * * *"
+    - cron: "53 9 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "test = PRIVATE upload only, nothing scheduled, history untouched. live = scheduled to go public"
+        type: choice
+        options: [test, live]
+        default: test
+permissions:
+  contents: write
+concurrency:
+  group: shorts-bot
+  cancel-in-progress: false
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Is the next slot already filled?
+        id: guard
+        run: python3 slots.py
+      - uses: actions/setup-python@v5
+        if: steps.guard.outputs.skip != 'true'
+        with:
+          python-version: "3.12"
+      - name: Install FFmpeg and fonts
+        if: steps.guard.outputs.skip != 'true'
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - name: Install Python packages
+        if: steps.guard.outputs.skip != 'true'
+        run: pip install -r requirements.txt
+      - name: Make and upload the Short
+        if: steps.guard.outputs.skip != 'true'
+        run: python main.py
+        env:
+          PUBLISH_MODE: ${{ github.event_name == 'schedule' && 'live' || inputs.mode }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+      - name: Save history
+        if: success() && steps.guard.outputs.skip != 'true'
+        run: |
+          git config user.name "bot"; git config user.email "bot@users.noreply.github.com"
+          git add history.json
+          git commit -m "update history" || true
+          git pull --rebase || true
+          git push
