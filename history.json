@@ -1,5 +1,5 @@
 {
- "count": 14,
+ "count": 15,
  "titles": [
   "What lives beneath Antarctica\u2019s ice?",
   "The Medieval Book No One Can Read",
@@ -14,7 +14,8 @@
   "Cows Have Best Friends and Get Stressed Apart",
   "Three Insane Facts About Clouds",
   "Why Your Fingers Prune in Water",
-  "Do Frogs Really Swallow With Their Eyes?"
+  "Do Frogs Really Swallow With Their Eyes?",
+  "Everything you know about carrots is a lie"
  ],
  "videos": [
   {
@@ -34,7 +35,7 @@
     "views": 172,
     "likes": 1,
     "comments": 0,
-    "at": "2026-12-10T00:29:33.237491+00:00"
+    "at": "2026-12-10T12:04:42.648942+00:00"
    }
   },
   {
@@ -49,7 +50,13 @@
    "title": "The First Webcam Was Invented for Coffee",
    "hook": "The first webcam watched coffee",
    "fact": "The world's first webcam was set up at Cambridge University simply so researchers could check if the coffee pot was empty without getting up.",
-   "duration": 38.5
+   "duration": 38.5,
+   "stats": {
+    "views": 19,
+    "likes": 0,
+    "comments": 0,
+    "at": "2026-12-10T12:04:42.648962+00:00"
+   }
   },
   {
    "id": "1baGyZ4wpK0",
@@ -63,7 +70,13 @@
    "title": "Cows Have Best Friends and Get Stressed Apart",
    "hook": "Cows have best friends",
    "fact": "Cows form close friendships and experience severe stress when separated from their best friends.",
-   "duration": 29.7
+   "duration": 29.7,
+   "stats": {
+    "views": 344,
+    "likes": 4,
+    "comments": 0,
+    "at": "2026-12-10T12:04:42.648965+00:00"
+   }
   },
   {
    "id": "vjXqNtO51oY",
@@ -106,6 +119,20 @@
    "hook": "Do frogs swallow with their eyes?",
    "fact": "Frogs swallow by retracting their eyeballs into their skulls to physically push food down their throats.",
    "duration": 32.5
+  },
+  {
+   "id": "IegB4XYFvQk",
+   "published": "2026-12-11T03:00:00+00:00",
+   "category": "MYTH BUSTED",
+   "format": "Three mind-blowing facts about one thing",
+   "cast": [
+    "Rin",
+    "Dev"
+   ],
+   "title": "Everything you know about carrots is a lie",
+   "hook": "Carrots used to be purple",
+   "fact": "Carrots were originally purple or yellow, and orange carrots only became popular in the 17th century due to Dutch growers.",
+   "duration": 37.5
   }
  ]
 }
