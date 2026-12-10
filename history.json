@@ -1,5 +1,5 @@
 {
- "count": 13,
+ "count": 14,
  "titles": [
   "What lives beneath Antarctica\u2019s ice?",
   "The Medieval Book No One Can Read",
@@ -13,7 +13,8 @@
   "The First Webcam Was Invented for Coffee",
   "Cows Have Best Friends and Get Stressed Apart",
   "Three Insane Facts About Clouds",
-  "Why Your Fingers Prune in Water"
+  "Why Your Fingers Prune in Water",
+  "Do Frogs Really Swallow With Their Eyes?"
  ],
  "videos": [
   {
@@ -28,7 +29,13 @@
    "title": "Pineapples grow like bushes, not trees!",
    "hook": "Pineapples don't grow on trees",
    "fact": "Pineapples do not grow on trees like apples or oranges, but instead sprout right out of the ground from a leafy bush.",
-   "duration": 28.5
+   "duration": 28.5,
+   "stats": {
+    "views": 172,
+    "likes": 1,
+    "comments": 0,
+    "at": "2026-12-10T00:29:33.237491+00:00"
+   }
   },
   {
    "id": "D_TAYhctZ-c",
@@ -85,6 +92,20 @@
    "hook": "Why your fingers actually wrinkle",
    "fact": "Fingers wrinkle in water because the nervous system actively constricts blood vessels to create drainage treads for underwater grip.",
    "duration": 34.3
+  },
+  {
+   "id": "e_lZGmST8og",
+   "published": "2026-12-10T03:00:00+00:00",
+   "category": "ANIMALS",
+   "format": "Fact or myth?",
+   "cast": [
+    "Rin",
+    "Dev"
+   ],
+   "title": "Do Frogs Really Swallow With Their Eyes?",
+   "hook": "Do frogs swallow with their eyes?",
+   "fact": "Frogs swallow by retracting their eyeballs into their skulls to physically push food down their throats.",
+   "duration": 32.5
   }
  ]
 }
