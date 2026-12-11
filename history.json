@@ -1,5 +1,5 @@
 {
- "count": 17,
+ "count": 18,
  "titles": [
   "What lives beneath Antarctica\u2019s ice?",
   "The Medieval Book No One Can Read",
@@ -17,7 +17,8 @@
   "Do Frogs Really Swallow With Their Eyes?",
   "Everything you know about carrots is a lie",
   "Why pasta shapes actually taste different",
-  "Three Absurd Facts About Abraham Lincoln"
+  "Three Absurd Facts About Abraham Lincoln",
+  "The Sweet Irony Behind Cotton Candy"
  ],
  "videos": [
   {
@@ -37,7 +38,7 @@
     "views": 172,
     "likes": 1,
     "comments": 0,
-    "at": "2026-12-11T00:25:25.202703+00:00"
+    "at": "2026-12-11T12:09:37.909321+00:00"
    }
   },
   {
@@ -57,7 +58,7 @@
     "views": 19,
     "likes": 0,
     "comments": 0,
-    "at": "2026-12-11T00:25:25.202725+00:00"
+    "at": "2026-12-11T12:09:37.909342+00:00"
    }
   },
   {
@@ -77,7 +78,7 @@
     "views": 343,
     "likes": 4,
     "comments": 0,
-    "at": "2026-12-11T00:25:25.202731+00:00"
+    "at": "2026-12-11T12:09:37.909345+00:00"
    }
   },
   {
@@ -92,7 +93,13 @@
    "title": "Three Insane Facts About Clouds",
    "hook": "Clouds weigh over a million pounds",
    "fact": "A typical cumulus cloud weighs over a million pounds, travels at highway speeds, and floats only because the air beneath it is heavier.",
-   "duration": 32.9
+   "duration": 32.9,
+   "stats": {
+    "views": 150,
+    "likes": 1,
+    "comments": 0,
+    "at": "2026-12-11T12:09:37.909347+00:00"
+   }
   },
   {
    "id": "6wMEOspJ4Mc",
@@ -106,7 +113,13 @@
    "title": "Why Your Fingers Prune in Water",
    "hook": "Why your fingers actually wrinkle",
    "fact": "Fingers wrinkle in water because the nervous system actively constricts blood vessels to create drainage treads for underwater grip.",
-   "duration": 34.3
+   "duration": 34.3,
+   "stats": {
+    "views": 1173,
+    "likes": 8,
+    "comments": 0,
+    "at": "2026-12-11T12:09:37.909349+00:00"
+   }
   },
   {
    "id": "e_lZGmST8og",
@@ -163,6 +176,20 @@
    "hook": "Lincoln was an elite wrestler",
    "fact": "Abraham Lincoln was an elite wrestler with roughly 300 matches, a licensed bartender, and the only president to hold a patent.",
    "duration": 37.9
+  },
+  {
+   "id": "OvKGLk5XeEI",
+   "published": "2026-12-12T03:00:00+00:00",
+   "category": "FOOD",
+   "format": "One mind-blowing fact",
+   "cast": [
+    "Rin",
+    "Dev"
+   ],
+   "title": "The Sweet Irony Behind Cotton Candy",
+   "hook": "A dentist invented cotton candy",
+   "fact": "Cotton candy was co-invented by a dentist named William Morrison in 1897.",
+   "duration": 34.6
   }
  ]
 }
