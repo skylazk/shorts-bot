@@ -1,5 +1,5 @@
 {
- "count": 16,
+ "count": 17,
  "titles": [
   "What lives beneath Antarctica\u2019s ice?",
   "The Medieval Book No One Can Read",
@@ -16,7 +16,8 @@
   "Why Your Fingers Prune in Water",
   "Do Frogs Really Swallow With Their Eyes?",
   "Everything you know about carrots is a lie",
-  "Why pasta shapes actually taste different"
+  "Why pasta shapes actually taste different",
+  "Three Absurd Facts About Abraham Lincoln"
  ],
  "videos": [
   {
@@ -36,7 +37,7 @@
     "views": 172,
     "likes": 1,
     "comments": 0,
-    "at": "2026-12-10T13:00:52.521390+00:00"
+    "at": "2026-12-11T00:25:25.202703+00:00"
    }
   },
   {
@@ -56,7 +57,7 @@
     "views": 19,
     "likes": 0,
     "comments": 0,
-    "at": "2026-12-10T13:00:52.521409+00:00"
+    "at": "2026-12-11T00:25:25.202725+00:00"
    }
   },
   {
@@ -76,7 +77,7 @@
     "views": 343,
     "likes": 4,
     "comments": 0,
-    "at": "2026-12-10T13:00:52.521413+00:00"
+    "at": "2026-12-11T00:25:25.202731+00:00"
    }
   },
   {
@@ -148,6 +149,20 @@
    "hook": "Pasta shapes change the taste",
    "fact": "Different pasta shapes taste different because their thickness and texture change how sauce clings and how they interact with your tongue.",
    "duration": 30.8
+  },
+  {
+   "id": "jKSvFTCZjj0",
+   "published": "2026-12-11T03:00:00+00:00",
+   "category": "HISTORY",
+   "format": "Three mind-blowing facts about one thing",
+   "cast": [
+    "Kai",
+    "Rin"
+   ],
+   "title": "Three Absurd Facts About Abraham Lincoln",
+   "hook": "Lincoln was an elite wrestler",
+   "fact": "Abraham Lincoln was an elite wrestler with roughly 300 matches, a licensed bartender, and the only president to hold a patent.",
+   "duration": 37.9
   }
  ]
 }
