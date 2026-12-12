@@ -1,5 +1,5 @@
 {
- "count": 19,
+ "count": 20,
  "titles": [
   "What lives beneath Antarctica\u2019s ice?",
   "The Medieval Book No One Can Read",
@@ -19,7 +19,8 @@
   "Why pasta shapes actually taste different",
   "Three Absurd Facts About Abraham Lincoln",
   "The Sweet Irony Behind Cotton Candy",
-  "The Bizarre Secret Meaning of the Word Muscle"
+  "The Bizarre Secret Meaning of the Word Muscle",
+  "The Bizarre Original Purpose of Bubble Wrap"
  ],
  "videos": [
   {
@@ -39,7 +40,7 @@
     "views": 172,
     "likes": 1,
     "comments": 0,
-    "at": "2026-12-12T00:40:30.526044+00:00"
+    "at": "2026-12-12T12:23:11.972852+00:00"
    }
   },
   {
@@ -59,7 +60,7 @@
     "views": 19,
     "likes": 0,
     "comments": 0,
-    "at": "2026-12-12T00:40:30.526064+00:00"
+    "at": "2026-12-12T12:23:11.972870+00:00"
    }
   },
   {
@@ -79,7 +80,7 @@
     "views": 343,
     "likes": 4,
     "comments": 0,
-    "at": "2026-12-12T00:40:30.526068+00:00"
+    "at": "2026-12-12T12:23:11.972874+00:00"
    }
   },
   {
@@ -99,7 +100,7 @@
     "views": 151,
     "likes": 1,
     "comments": 0,
-    "at": "2026-12-12T00:40:30.526071+00:00"
+    "at": "2026-12-12T12:23:11.972877+00:00"
    }
   },
   {
@@ -119,7 +120,7 @@
     "views": 1178,
     "likes": 8,
     "comments": 0,
-    "at": "2026-12-12T00:40:30.526074+00:00"
+    "at": "2026-12-12T12:23:11.972880+00:00"
    }
   },
   {
@@ -134,7 +135,13 @@
    "title": "Do Frogs Really Swallow With Their Eyes?",
    "hook": "Do frogs swallow with their eyes?",
    "fact": "Frogs swallow by retracting their eyeballs into their skulls to physically push food down their throats.",
-   "duration": 32.5
+   "duration": 32.5,
+   "stats": {
+    "views": 473,
+    "likes": 0,
+    "comments": 0,
+    "at": "2026-12-12T12:23:11.972882+00:00"
+   }
   },
   {
    "id": "IegB4XYFvQk",
@@ -205,6 +212,20 @@
    "hook": "You flex mice every day",
    "fact": "The word muscle comes from the Latin word musculus, which literally means little mouse.",
    "duration": 39.0
+  },
+  {
+   "id": "b6sfsOB1BTA",
+   "published": "2026-12-13T03:00:00+00:00",
+   "category": "EVERYDAY",
+   "format": "One mind-blowing fact",
+   "cast": [
+    "Kai",
+    "Rin"
+   ],
+   "title": "The Bizarre Original Purpose of Bubble Wrap",
+   "hook": "Bubble wrap was meant for wallpaper",
+   "fact": "Bubble wrap was originally invented in 1957 to be textured 3D wallpaper.",
+   "duration": 34.6
   }
  ]
 }
