@@ -1,5 +1,5 @@
 {
- "count": 21,
+ "count": 22,
  "titles": [
   "What lives beneath Antarctica\u2019s ice?",
   "The Medieval Book No One Can Read",
@@ -21,7 +21,8 @@
   "The Sweet Irony Behind Cotton Candy",
   "The Bizarre Secret Meaning of the Word Muscle",
   "The Bizarre Original Purpose of Bubble Wrap",
-  "The Dark Secret Behind Fresh Cut Grass"
+  "The Dark Secret Behind Fresh Cut Grass",
+  "Do Fresh Cranberries Actually Bounce?"
  ],
  "videos": [
   {
@@ -41,7 +42,7 @@
     "views": 172,
     "likes": 1,
     "comments": 0,
-    "at": "2026-12-12T23:14:56.398053+00:00"
+    "at": "2026-12-13T10:05:05.664357+00:00"
    }
   },
   {
@@ -61,7 +62,7 @@
     "views": 19,
     "likes": 0,
     "comments": 0,
-    "at": "2026-12-12T23:14:56.398073+00:00"
+    "at": "2026-12-13T10:05:05.664369+00:00"
    }
   },
   {
@@ -81,7 +82,7 @@
     "views": 343,
     "likes": 4,
     "comments": 0,
-    "at": "2026-12-12T23:14:56.398078+00:00"
+    "at": "2026-12-13T10:05:05.664372+00:00"
    }
   },
   {
@@ -101,7 +102,7 @@
     "views": 151,
     "likes": 1,
     "comments": 0,
-    "at": "2026-12-12T23:14:56.398082+00:00"
+    "at": "2026-12-13T10:05:05.664374+00:00"
    }
   },
   {
@@ -121,7 +122,7 @@
     "views": 1176,
     "likes": 8,
     "comments": 0,
-    "at": "2026-12-12T23:14:56.398086+00:00"
+    "at": "2026-12-13T10:05:05.664375+00:00"
    }
   },
   {
@@ -141,7 +142,7 @@
     "views": 473,
     "likes": 0,
     "comments": 0,
-    "at": "2026-12-12T23:14:56.398089+00:00"
+    "at": "2026-12-13T10:05:05.664377+00:00"
    }
   },
   {
@@ -156,7 +157,13 @@
    "title": "Everything you know about carrots is a lie",
    "hook": "Carrots used to be purple",
    "fact": "Carrots were originally purple or yellow, and orange carrots only became popular in the 17th century due to Dutch growers.",
-   "duration": 37.5
+   "duration": 37.5,
+   "stats": {
+    "views": 60,
+    "likes": 0,
+    "comments": 0,
+    "at": "2026-12-13T10:05:05.664379+00:00"
+   }
   },
   {
    "id": "OixutLWgHPE",
@@ -170,7 +177,13 @@
    "title": "Why pasta shapes actually taste different",
    "hook": "Pasta shapes change the taste",
    "fact": "Different pasta shapes taste different because their thickness and texture change how sauce clings and how they interact with your tongue.",
-   "duration": 30.8
+   "duration": 30.8,
+   "stats": {
+    "views": 419,
+    "likes": 3,
+    "comments": 0,
+    "at": "2026-12-13T10:05:05.664380+00:00"
+   }
   },
   {
    "id": "jKSvFTCZjj0",
@@ -184,7 +197,13 @@
    "title": "Three Absurd Facts About Abraham Lincoln",
    "hook": "Lincoln was an elite wrestler",
    "fact": "Abraham Lincoln was an elite wrestler with roughly 300 matches, a licensed bartender, and the only president to hold a patent.",
-   "duration": 37.9
+   "duration": 37.9,
+   "stats": {
+    "views": 102,
+    "likes": 2,
+    "comments": 0,
+    "at": "2026-12-13T10:05:05.664382+00:00"
+   }
   },
   {
    "id": "OvKGLk5XeEI",
@@ -241,6 +260,20 @@
    "hook": "Why fresh cut grass actually smells",
    "fact": "The smell of freshly cut grass is actually a chemical distress signal released by plants under attack.",
    "duration": 38.5
+  },
+  {
+   "id": "gGyt8fF-HP8",
+   "published": "2026-12-13T11:00:00+00:00",
+   "category": "FOOD",
+   "format": "Fact or myth?",
+   "cast": [
+    "Maya",
+    "Kai"
+   ],
+   "title": "Do Fresh Cranberries Actually Bounce?",
+   "hook": "Do fresh cranberries really bounce?",
+   "fact": "Ripe cranberries have internal air pockets that cause them to bounce like rubber balls.",
+   "duration": 38.2
   }
  ]
 }
