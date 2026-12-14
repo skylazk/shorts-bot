@@ -1,5 +1,5 @@
 {
- "count": 23,
+ "count": 24,
  "titles": [
   "What lives beneath Antarctica\u2019s ice?",
   "The Medieval Book No One Can Read",
@@ -23,7 +23,8 @@
   "The Bizarre Original Purpose of Bubble Wrap",
   "The Dark Secret Behind Fresh Cut Grass",
   "Do Fresh Cranberries Actually Bounce?",
-  "Humans Literally Glow in the Dark"
+  "Humans Literally Glow in the Dark",
+  "The Real Reason Escalators Have Brushes"
  ],
  "videos": [
   {
@@ -43,7 +44,7 @@
     "views": 172,
     "likes": 1,
     "comments": 0,
-    "at": "2026-12-13T22:58:13.743561+00:00"
+    "at": "2026-12-14T10:52:56.469381+00:00"
    }
   },
   {
@@ -63,7 +64,7 @@
     "views": 19,
     "likes": 0,
     "comments": 0,
-    "at": "2026-12-13T22:58:13.743579+00:00"
+    "at": "2026-12-14T10:52:56.469401+00:00"
    }
   },
   {
@@ -83,7 +84,7 @@
     "views": 343,
     "likes": 4,
     "comments": 0,
-    "at": "2026-12-13T22:58:13.743582+00:00"
+    "at": "2026-12-14T10:52:56.469404+00:00"
    }
   },
   {
@@ -103,7 +104,7 @@
     "views": 151,
     "likes": 1,
     "comments": 0,
-    "at": "2026-12-13T22:58:13.743585+00:00"
+    "at": "2026-12-14T10:52:56.469407+00:00"
    }
   },
   {
@@ -123,7 +124,7 @@
     "views": 1176,
     "likes": 8,
     "comments": 0,
-    "at": "2026-12-13T22:58:13.743587+00:00"
+    "at": "2026-12-14T10:52:56.469409+00:00"
    }
   },
   {
@@ -143,7 +144,7 @@
     "views": 473,
     "likes": 0,
     "comments": 0,
-    "at": "2026-12-13T22:58:13.743589+00:00"
+    "at": "2026-12-14T10:52:56.469411+00:00"
    }
   },
   {
@@ -163,7 +164,7 @@
     "views": 60,
     "likes": 0,
     "comments": 0,
-    "at": "2026-12-13T22:58:13.743590+00:00"
+    "at": "2026-12-14T10:52:56.469413+00:00"
    }
   },
   {
@@ -180,10 +181,10 @@
    "fact": "Different pasta shapes taste different because their thickness and texture change how sauce clings and how they interact with your tongue.",
    "duration": 30.8,
    "stats": {
-    "views": 419,
+    "views": 420,
     "likes": 3,
     "comments": 0,
-    "at": "2026-12-13T22:58:13.743592+00:00"
+    "at": "2026-12-14T10:52:56.469415+00:00"
    }
   },
   {
@@ -203,7 +204,7 @@
     "views": 102,
     "likes": 2,
     "comments": 0,
-    "at": "2026-12-13T22:58:13.743594+00:00"
+    "at": "2026-12-14T10:52:56.469417+00:00"
    }
   },
   {
@@ -218,7 +219,13 @@
    "title": "The Sweet Irony Behind Cotton Candy",
    "hook": "A dentist invented cotton candy",
    "fact": "Cotton candy was co-invented by a dentist named William Morrison in 1897.",
-   "duration": 34.6
+   "duration": 34.6,
+   "stats": {
+    "views": 109,
+    "likes": 2,
+    "comments": 0,
+    "at": "2026-12-14T10:52:56.469418+00:00"
+   }
   },
   {
    "id": "mvU9SI2dvnM",
@@ -232,7 +239,13 @@
    "title": "The Bizarre Secret Meaning of the Word Muscle",
    "hook": "You flex mice every day",
    "fact": "The word muscle comes from the Latin word musculus, which literally means little mouse.",
-   "duration": 39.0
+   "duration": 39.0,
+   "stats": {
+    "views": 488,
+    "likes": 0,
+    "comments": 0,
+    "at": "2026-12-14T10:52:56.469420+00:00"
+   }
   },
   {
    "id": "b6sfsOB1BTA",
@@ -289,6 +302,20 @@
    "hook": "Humans literally glow in the dark",
    "fact": "The human body naturally emits visible light, but it is roughly a thousand times too faint for human eyes to see.",
    "duration": 36.5
+  },
+  {
+   "id": "oLtzXhUyhG0",
+   "published": "2026-12-15T03:00:00+00:00",
+   "category": "EVERYDAY",
+   "format": "The shocking reason behind an everyday thing",
+   "cast": [
+    "Dev",
+    "Maya"
+   ],
+   "title": "The Real Reason Escalators Have Brushes",
+   "hook": "Escalator brushes aren't for shoes",
+   "fact": "Escalator brushes exist to trigger a subconscious reflex that keeps riders' feet away from the entrapment zone, not to clean shoes.",
+   "duration": 37.9
   }
  ]
 }
