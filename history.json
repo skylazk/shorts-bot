@@ -1,5 +1,5 @@
 {
- "count": 24,
+ "count": 25,
  "titles": [
   "What lives beneath Antarctica\u2019s ice?",
   "The Medieval Book No One Can Read",
@@ -24,7 +24,8 @@
   "The Dark Secret Behind Fresh Cut Grass",
   "Do Fresh Cranberries Actually Bounce?",
   "Humans Literally Glow in the Dark",
-  "The Real Reason Escalators Have Brushes"
+  "The Real Reason Escalators Have Brushes",
+  "The Secret Ingredient in Your Red Candy"
  ],
  "videos": [
   {
@@ -44,7 +45,7 @@
     "views": 172,
     "likes": 1,
     "comments": 0,
-    "at": "2026-12-14T10:52:56.469381+00:00"
+    "at": "2026-12-15T03:53:29.550421+00:00"
    }
   },
   {
@@ -64,7 +65,7 @@
     "views": 19,
     "likes": 0,
     "comments": 0,
-    "at": "2026-12-14T10:52:56.469401+00:00"
+    "at": "2026-12-15T03:53:29.550434+00:00"
    }
   },
   {
@@ -84,7 +85,7 @@
     "views": 343,
     "likes": 4,
     "comments": 0,
-    "at": "2026-12-14T10:52:56.469404+00:00"
+    "at": "2026-12-15T03:53:29.550438+00:00"
    }
   },
   {
@@ -104,7 +105,7 @@
     "views": 151,
     "likes": 1,
     "comments": 0,
-    "at": "2026-12-14T10:52:56.469407+00:00"
+    "at": "2026-12-15T03:53:29.550442+00:00"
    }
   },
   {
@@ -124,7 +125,7 @@
     "views": 1176,
     "likes": 8,
     "comments": 0,
-    "at": "2026-12-14T10:52:56.469409+00:00"
+    "at": "2026-12-15T03:53:29.550444+00:00"
    }
   },
   {
@@ -144,7 +145,7 @@
     "views": 473,
     "likes": 0,
     "comments": 0,
-    "at": "2026-12-14T10:52:56.469411+00:00"
+    "at": "2026-12-15T03:53:29.550447+00:00"
    }
   },
   {
@@ -164,7 +165,7 @@
     "views": 60,
     "likes": 0,
     "comments": 0,
-    "at": "2026-12-14T10:52:56.469413+00:00"
+    "at": "2026-12-15T03:53:29.550449+00:00"
    }
   },
   {
@@ -184,7 +185,7 @@
     "views": 420,
     "likes": 3,
     "comments": 0,
-    "at": "2026-12-14T10:52:56.469415+00:00"
+    "at": "2026-12-15T03:53:29.550452+00:00"
    }
   },
   {
@@ -201,10 +202,10 @@
    "fact": "Abraham Lincoln was an elite wrestler with roughly 300 matches, a licensed bartender, and the only president to hold a patent.",
    "duration": 37.9,
    "stats": {
-    "views": 102,
+    "views": 103,
     "likes": 2,
     "comments": 0,
-    "at": "2026-12-14T10:52:56.469417+00:00"
+    "at": "2026-12-15T03:53:29.550454+00:00"
    }
   },
   {
@@ -224,7 +225,7 @@
     "views": 109,
     "likes": 2,
     "comments": 0,
-    "at": "2026-12-14T10:52:56.469418+00:00"
+    "at": "2026-12-15T03:53:29.550456+00:00"
    }
   },
   {
@@ -241,10 +242,10 @@
    "fact": "The word muscle comes from the Latin word musculus, which literally means little mouse.",
    "duration": 39.0,
    "stats": {
-    "views": 488,
+    "views": 487,
     "likes": 0,
     "comments": 0,
-    "at": "2026-12-14T10:52:56.469420+00:00"
+    "at": "2026-12-15T03:53:29.550459+00:00"
    }
   },
   {
@@ -259,7 +260,13 @@
    "title": "The Bizarre Original Purpose of Bubble Wrap",
    "hook": "Bubble wrap was meant for wallpaper",
    "fact": "Bubble wrap was originally invented in 1957 to be textured 3D wallpaper.",
-   "duration": 34.6
+   "duration": 34.6,
+   "stats": {
+    "views": 657,
+    "likes": 8,
+    "comments": 0,
+    "at": "2026-12-15T03:53:29.550461+00:00"
+   }
   },
   {
    "id": "4cdMLyq5K8A",
@@ -273,7 +280,13 @@
    "title": "The Dark Secret Behind Fresh Cut Grass",
    "hook": "Why fresh cut grass actually smells",
    "fact": "The smell of freshly cut grass is actually a chemical distress signal released by plants under attack.",
-   "duration": 38.5
+   "duration": 38.5,
+   "stats": {
+    "views": 234,
+    "likes": 0,
+    "comments": 0,
+    "at": "2026-12-15T03:53:29.550464+00:00"
+   }
   },
   {
    "id": "gGyt8fF-HP8",
@@ -316,6 +329,20 @@
    "hook": "Escalator brushes aren't for shoes",
    "fact": "Escalator brushes exist to trigger a subconscious reflex that keeps riders' feet away from the entrapment zone, not to clean shoes.",
    "duration": 37.9
+  },
+  {
+   "id": "ZPjSHonifxY",
+   "published": "2026-12-15T11:00:00+00:00",
+   "category": "ANIMALS",
+   "format": "Hidden fact about something you use daily",
+   "cast": [
+    "Rin",
+    "Dev"
+   ],
+   "title": "The Secret Ingredient in Your Red Candy",
+   "hook": "Your red candy is colored with bugs",
+   "fact": "The common red food dye carmine is made from thousands of crushed cochineal scale insects.",
+   "duration": 34.9
   }
  ]
 }
