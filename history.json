@@ -1,5 +1,5 @@
 {
- "count": 27,
+ "count": 28,
  "titles": [
   "What lives beneath Antarctica\u2019s ice?",
   "The Medieval Book No One Can Read",
@@ -27,7 +27,8 @@
   "The Real Reason Escalators Have Brushes",
   "The Secret Ingredient in Your Red Candy",
   "Saturn's rings are disappearing",
-  "The Weird Secret Behind Grocery Store Receipt Paper"
+  "The Weird Secret Behind Grocery Store Receipt Paper",
+  "Flamingos Are Actually Born Gray"
  ],
  "videos": [
   {
@@ -47,7 +48,7 @@
     "views": 172,
     "likes": 1,
     "comments": 0,
-    "at": "2026-12-16T10:14:23.391851+00:00"
+    "at": "2026-12-16T18:09:06.422605+00:00"
    }
   },
   {
@@ -67,7 +68,7 @@
     "views": 19,
     "likes": 0,
     "comments": 0,
-    "at": "2026-12-16T10:14:23.391872+00:00"
+    "at": "2026-12-16T18:09:06.422622+00:00"
    }
   },
   {
@@ -87,7 +88,7 @@
     "views": 343,
     "likes": 4,
     "comments": 0,
-    "at": "2026-12-16T10:14:23.391875+00:00"
+    "at": "2026-12-16T18:09:06.422627+00:00"
    }
   },
   {
@@ -107,7 +108,7 @@
     "views": 151,
     "likes": 1,
     "comments": 0,
-    "at": "2026-12-16T10:14:23.391878+00:00"
+    "at": "2026-12-16T18:09:06.422630+00:00"
    }
   },
   {
@@ -127,7 +128,7 @@
     "views": 1176,
     "likes": 8,
     "comments": 0,
-    "at": "2026-12-16T10:14:23.391880+00:00"
+    "at": "2026-12-16T18:09:06.422634+00:00"
    }
   },
   {
@@ -147,7 +148,7 @@
     "views": 473,
     "likes": 0,
     "comments": 0,
-    "at": "2026-12-16T10:14:23.391882+00:00"
+    "at": "2026-12-16T18:09:06.422637+00:00"
    }
   },
   {
@@ -164,10 +165,10 @@
    "fact": "Carrots were originally purple or yellow, and orange carrots only became popular in the 17th century due to Dutch growers.",
    "duration": 37.5,
    "stats": {
-    "views": 60,
+    "views": 61,
     "likes": 0,
     "comments": 0,
-    "at": "2026-12-16T10:14:23.391884+00:00"
+    "at": "2026-12-16T18:09:06.422639+00:00"
    }
   },
   {
@@ -187,7 +188,7 @@
     "views": 420,
     "likes": 3,
     "comments": 0,
-    "at": "2026-12-16T10:14:23.391885+00:00"
+    "at": "2026-12-16T18:09:06.422642+00:00"
    }
   },
   {
@@ -207,7 +208,7 @@
     "views": 103,
     "likes": 2,
     "comments": 0,
-    "at": "2026-12-16T10:14:23.391887+00:00"
+    "at": "2026-12-16T18:09:06.422645+00:00"
    }
   },
   {
@@ -227,7 +228,7 @@
     "views": 109,
     "likes": 2,
     "comments": 0,
-    "at": "2026-12-16T10:14:23.391889+00:00"
+    "at": "2026-12-16T18:09:06.422648+00:00"
    }
   },
   {
@@ -247,7 +248,7 @@
     "views": 487,
     "likes": 0,
     "comments": 0,
-    "at": "2026-12-16T10:14:23.391891+00:00"
+    "at": "2026-12-16T18:09:06.422651+00:00"
    }
   },
   {
@@ -267,7 +268,7 @@
     "views": 674,
     "likes": 8,
     "comments": 0,
-    "at": "2026-12-16T10:14:23.391892+00:00"
+    "at": "2026-12-16T18:09:06.422653+00:00"
    }
   },
   {
@@ -287,7 +288,7 @@
     "views": 235,
     "likes": 0,
     "comments": 0,
-    "at": "2026-12-16T10:14:23.391894+00:00"
+    "at": "2026-12-16T18:09:06.422657+00:00"
    }
   },
   {
@@ -307,7 +308,7 @@
     "views": 1,
     "likes": 0,
     "comments": 0,
-    "at": "2026-12-16T10:14:23.391895+00:00"
+    "at": "2026-12-16T18:09:06.422659+00:00"
    }
   },
   {
@@ -327,7 +328,7 @@
     "views": 4,
     "likes": 0,
     "comments": 0,
-    "at": "2026-12-16T10:14:23.391897+00:00"
+    "at": "2026-12-16T18:09:06.422662+00:00"
    }
   },
   {
@@ -385,6 +386,20 @@
    "hook": "Receipts aren't printed with ink",
    "fact": "Thermal receipt paper is coated with a chemical that reacts to heat, which is why it turns black under a lighter.",
    "duration": 30.6
+  },
+  {
+   "id": "eArkVok6trc",
+   "published": "2026-12-17T03:00:00+00:00",
+   "category": "EARTH",
+   "format": "One mind-blowing fact",
+   "cast": [
+    "Dev",
+    "Maya"
+   ],
+   "title": "Flamingos Are Actually Born Gray",
+   "hook": "Flamingos aren't born pink",
+   "fact": "Flamingos are born with gray feathers and only turn pink because of the beta-carotene in their diet of shrimp and algae.",
+   "duration": 32.1
   }
  ]
 }
