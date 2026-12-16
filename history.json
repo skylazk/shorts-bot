@@ -1,5 +1,5 @@
 {
- "count": 26,
+ "count": 27,
  "titles": [
   "What lives beneath Antarctica\u2019s ice?",
   "The Medieval Book No One Can Read",
@@ -26,7 +26,8 @@
   "Humans Literally Glow in the Dark",
   "The Real Reason Escalators Have Brushes",
   "The Secret Ingredient in Your Red Candy",
-  "Saturn's rings are disappearing"
+  "Saturn's rings are disappearing",
+  "The Weird Secret Behind Grocery Store Receipt Paper"
  ],
  "videos": [
   {
@@ -46,7 +47,7 @@
     "views": 172,
     "likes": 1,
     "comments": 0,
-    "at": "2026-12-15T16:53:58.928102+00:00"
+    "at": "2026-12-16T10:14:23.391851+00:00"
    }
   },
   {
@@ -66,7 +67,7 @@
     "views": 19,
     "likes": 0,
     "comments": 0,
-    "at": "2026-12-15T16:53:58.928121+00:00"
+    "at": "2026-12-16T10:14:23.391872+00:00"
    }
   },
   {
@@ -86,7 +87,7 @@
     "views": 343,
     "likes": 4,
     "comments": 0,
-    "at": "2026-12-15T16:53:58.928125+00:00"
+    "at": "2026-12-16T10:14:23.391875+00:00"
    }
   },
   {
@@ -106,7 +107,7 @@
     "views": 151,
     "likes": 1,
     "comments": 0,
-    "at": "2026-12-15T16:53:58.928127+00:00"
+    "at": "2026-12-16T10:14:23.391878+00:00"
    }
   },
   {
@@ -126,7 +127,7 @@
     "views": 1176,
     "likes": 8,
     "comments": 0,
-    "at": "2026-12-15T16:53:58.928129+00:00"
+    "at": "2026-12-16T10:14:23.391880+00:00"
    }
   },
   {
@@ -146,7 +147,7 @@
     "views": 473,
     "likes": 0,
     "comments": 0,
-    "at": "2026-12-15T16:53:58.928131+00:00"
+    "at": "2026-12-16T10:14:23.391882+00:00"
    }
   },
   {
@@ -166,7 +167,7 @@
     "views": 60,
     "likes": 0,
     "comments": 0,
-    "at": "2026-12-15T16:53:58.928133+00:00"
+    "at": "2026-12-16T10:14:23.391884+00:00"
    }
   },
   {
@@ -186,7 +187,7 @@
     "views": 420,
     "likes": 3,
     "comments": 0,
-    "at": "2026-12-15T16:53:58.928135+00:00"
+    "at": "2026-12-16T10:14:23.391885+00:00"
    }
   },
   {
@@ -206,7 +207,7 @@
     "views": 103,
     "likes": 2,
     "comments": 0,
-    "at": "2026-12-15T16:53:58.928137+00:00"
+    "at": "2026-12-16T10:14:23.391887+00:00"
    }
   },
   {
@@ -226,7 +227,7 @@
     "views": 109,
     "likes": 2,
     "comments": 0,
-    "at": "2026-12-15T16:53:58.928138+00:00"
+    "at": "2026-12-16T10:14:23.391889+00:00"
    }
   },
   {
@@ -246,7 +247,7 @@
     "views": 487,
     "likes": 0,
     "comments": 0,
-    "at": "2026-12-15T16:53:58.928141+00:00"
+    "at": "2026-12-16T10:14:23.391891+00:00"
    }
   },
   {
@@ -266,7 +267,7 @@
     "views": 674,
     "likes": 8,
     "comments": 0,
-    "at": "2026-12-15T16:53:58.928142+00:00"
+    "at": "2026-12-16T10:14:23.391892+00:00"
    }
   },
   {
@@ -286,7 +287,7 @@
     "views": 235,
     "likes": 0,
     "comments": 0,
-    "at": "2026-12-15T16:53:58.928144+00:00"
+    "at": "2026-12-16T10:14:23.391894+00:00"
    }
   },
   {
@@ -306,7 +307,7 @@
     "views": 1,
     "likes": 0,
     "comments": 0,
-    "at": "2026-12-15T16:53:58.928146+00:00"
+    "at": "2026-12-16T10:14:23.391895+00:00"
    }
   },
   {
@@ -321,7 +322,13 @@
    "title": "Humans Literally Glow in the Dark",
    "hook": "Humans literally glow in the dark",
    "fact": "The human body naturally emits visible light, but it is roughly a thousand times too faint for human eyes to see.",
-   "duration": 36.5
+   "duration": 36.5,
+   "stats": {
+    "views": 4,
+    "likes": 0,
+    "comments": 0,
+    "at": "2026-12-16T10:14:23.391897+00:00"
+   }
   },
   {
    "id": "oLtzXhUyhG0",
@@ -364,6 +371,20 @@
    "hook": "Saturn is losing its rings",
    "fact": "Saturn's iconic rings are slowly being pulled into the planet by gravity and will completely disappear in a few hundred million years.",
    "duration": 29.9
+  },
+  {
+   "id": "HxqS7IweUU0",
+   "published": "2026-12-16T11:00:00+00:00",
+   "category": "EVERYDAY",
+   "format": "Three mind-blowing facts about one thing",
+   "cast": [
+    "Maya",
+    "Dev"
+   ],
+   "title": "The Weird Secret Behind Grocery Store Receipt Paper",
+   "hook": "Receipts aren't printed with ink",
+   "fact": "Thermal receipt paper is coated with a chemical that reacts to heat, which is why it turns black under a lighter.",
+   "duration": 30.6
   }
  ]
 }
