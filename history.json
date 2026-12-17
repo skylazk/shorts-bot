@@ -1,5 +1,5 @@
 {
- "count": 28,
+ "count": 29,
  "titles": [
   "What lives beneath Antarctica\u2019s ice?",
   "The Medieval Book No One Can Read",
@@ -28,7 +28,8 @@
   "The Secret Ingredient in Your Red Candy",
   "Saturn's rings are disappearing",
   "The Weird Secret Behind Grocery Store Receipt Paper",
-  "Flamingos Are Actually Born Gray"
+  "Flamingos Are Actually Born Gray",
+  "Your toothbrush has a weird history"
  ],
  "videos": [
   {
@@ -48,7 +49,7 @@
     "views": 172,
     "likes": 1,
     "comments": 0,
-    "at": "2026-12-16T18:09:06.422605+00:00"
+    "at": "2026-12-17T03:21:23.618815+00:00"
    }
   },
   {
@@ -68,7 +69,7 @@
     "views": 19,
     "likes": 0,
     "comments": 0,
-    "at": "2026-12-16T18:09:06.422622+00:00"
+    "at": "2026-12-17T03:21:23.618826+00:00"
    }
   },
   {
@@ -88,7 +89,7 @@
     "views": 343,
     "likes": 4,
     "comments": 0,
-    "at": "2026-12-16T18:09:06.422627+00:00"
+    "at": "2026-12-17T03:21:23.618828+00:00"
    }
   },
   {
@@ -108,7 +109,7 @@
     "views": 151,
     "likes": 1,
     "comments": 0,
-    "at": "2026-12-16T18:09:06.422630+00:00"
+    "at": "2026-12-17T03:21:23.618830+00:00"
    }
   },
   {
@@ -128,7 +129,7 @@
     "views": 1176,
     "likes": 8,
     "comments": 0,
-    "at": "2026-12-16T18:09:06.422634+00:00"
+    "at": "2026-12-17T03:21:23.618832+00:00"
    }
   },
   {
@@ -148,7 +149,7 @@
     "views": 473,
     "likes": 0,
     "comments": 0,
-    "at": "2026-12-16T18:09:06.422637+00:00"
+    "at": "2026-12-17T03:21:23.618833+00:00"
    }
   },
   {
@@ -168,7 +169,7 @@
     "views": 61,
     "likes": 0,
     "comments": 0,
-    "at": "2026-12-16T18:09:06.422639+00:00"
+    "at": "2026-12-17T03:21:23.618835+00:00"
    }
   },
   {
@@ -188,7 +189,7 @@
     "views": 420,
     "likes": 3,
     "comments": 0,
-    "at": "2026-12-16T18:09:06.422642+00:00"
+    "at": "2026-12-17T03:21:23.618836+00:00"
    }
   },
   {
@@ -208,7 +209,7 @@
     "views": 103,
     "likes": 2,
     "comments": 0,
-    "at": "2026-12-16T18:09:06.422645+00:00"
+    "at": "2026-12-17T03:21:23.618837+00:00"
    }
   },
   {
@@ -228,7 +229,7 @@
     "views": 109,
     "likes": 2,
     "comments": 0,
-    "at": "2026-12-16T18:09:06.422648+00:00"
+    "at": "2026-12-17T03:21:23.618839+00:00"
    }
   },
   {
@@ -248,7 +249,7 @@
     "views": 487,
     "likes": 0,
     "comments": 0,
-    "at": "2026-12-16T18:09:06.422651+00:00"
+    "at": "2026-12-17T03:21:23.618840+00:00"
    }
   },
   {
@@ -268,7 +269,7 @@
     "views": 674,
     "likes": 8,
     "comments": 0,
-    "at": "2026-12-16T18:09:06.422653+00:00"
+    "at": "2026-12-17T03:21:23.618841+00:00"
    }
   },
   {
@@ -288,7 +289,7 @@
     "views": 235,
     "likes": 0,
     "comments": 0,
-    "at": "2026-12-16T18:09:06.422657+00:00"
+    "at": "2026-12-17T03:21:23.618843+00:00"
    }
   },
   {
@@ -308,7 +309,7 @@
     "views": 1,
     "likes": 0,
     "comments": 0,
-    "at": "2026-12-16T18:09:06.422659+00:00"
+    "at": "2026-12-17T03:21:23.618844+00:00"
    }
   },
   {
@@ -325,10 +326,10 @@
    "fact": "The human body naturally emits visible light, but it is roughly a thousand times too faint for human eyes to see.",
    "duration": 36.5,
    "stats": {
-    "views": 4,
+    "views": 5,
     "likes": 0,
     "comments": 0,
-    "at": "2026-12-16T18:09:06.422662+00:00"
+    "at": "2026-12-17T03:21:23.618845+00:00"
    }
   },
   {
@@ -343,7 +344,13 @@
    "title": "The Real Reason Escalators Have Brushes",
    "hook": "Escalator brushes aren't for shoes",
    "fact": "Escalator brushes exist to trigger a subconscious reflex that keeps riders' feet away from the entrapment zone, not to clean shoes.",
-   "duration": 37.9
+   "duration": 37.9,
+   "stats": {
+    "views": 411,
+    "likes": 2,
+    "comments": 0,
+    "at": "2026-12-17T03:21:23.618846+00:00"
+   }
   },
   {
    "id": "ZPjSHonifxY",
@@ -400,6 +407,20 @@
    "hook": "Flamingos aren't born pink",
    "fact": "Flamingos are born with gray feathers and only turn pink because of the beta-carotene in their diet of shrimp and algae.",
    "duration": 32.1
+  },
+  {
+   "id": "KFRXCUTtG-0",
+   "published": "2026-12-17T11:00:00+00:00",
+   "category": "HISTORY",
+   "format": "Hidden fact about something you use daily",
+   "cast": [
+    "Maya",
+    "Kai"
+   ],
+   "title": "Your toothbrush has a weird history",
+   "hook": "Who invented your toothbrush?",
+   "fact": "The modern nylon toothbrush was invented by a convicted criminal locked up in prison.",
+   "duration": 33.3
   }
  ]
 }
